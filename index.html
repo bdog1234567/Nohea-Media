@@ -14,15 +14,16 @@
   <meta property="og:url" content="https://noheamedia.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Nohea Media" />
-  <meta property="og:image" content="https://noheamedia.com/og-image.png" />
+  <meta property="og:image" content="https://noheamedia.com/og-card.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Braden Di Mauro, Creative Director at Meta, beside a still of a figure standing at the end of a concrete tunnel" />
 
   <!-- Twitter Card (also used by iMessage) -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Braden Di Mauro, Creative Director at Meta" />
   <meta name="twitter:description" content="AI filmmaker and VFX artist behind Nohea Media. Films that don't look like AI." />
-  <meta name="twitter:image" content="https://noheamedia.com/og-image.png" />
+  <meta name="twitter:image" content="https://noheamedia.com/og-card.jpg" />
 
   <!-- Structured data -->
   <script type="application/ld+json">
@@ -31,7 +32,7 @@
     "@type": "Person",
     "name": "Braden Di Mauro",
     "url": "https://noheamedia.com/",
-    "image": "https://noheamedia.com/og-image.png",
+    "image": "https://noheamedia.com/og-card.jpg",
     "jobTitle": ["Creative Director", "AI Filmmaker & VFX Artist"],
     "email": "bradendimauro@gmail.com",
     "worksFor": [
@@ -60,7 +61,7 @@
     setTimeout(function () { if (!window.__noheaReady) document.documentElement.classList.remove('js'); }, 2500);
   </script>
   <link rel="stylesheet" href="vendor/lenis.css?v=1.3.26" />
-  <link rel="stylesheet" href="style.css?v=36" />
+  <link rel="stylesheet" href="style.css?v=37" />
 </head>
 <body>
 
@@ -129,6 +130,7 @@
                 <span class="film-title">H&amp;M spec ad</span>
                 <span class="film-meta">Spec ad, vertical</span>
               </button>
+              <p class="film-note">Knitwear and denim on a city street and in bare concrete, made with generative video.</p>
               <div class="film-media">
                 <img src="https://i.ytimg.com/vi/crHRXVX3aHU/oar2.jpg" alt="Still from the H&amp;M spec ad" loading="lazy" width="1080" height="1920" />
               </div>
@@ -138,6 +140,7 @@
                 <span class="film-title">Saint Laurent spec ad</span>
                 <span class="film-meta">Spec ad, vertical</span>
               </button>
+              <p class="film-note">White shirt, smoke, fluorescent light. Made with generative video.</p>
               <div class="film-media">
                 <img src="https://i.ytimg.com/vi/mf-8dzWB6WU/oar2.jpg" alt="Still from the Saint Laurent spec ad" loading="lazy" width="1068" height="1920" />
               </div>
@@ -147,6 +150,7 @@
                 <span class="film-title">South Bay real estate spec ad</span>
                 <span class="film-meta">Spec ad</span>
               </button>
+              <p class="film-note">Beachfront homes in full sun. The kind of ad a local agent could run.</p>
               <div class="film-media">
                 <img src="https://i.ytimg.com/vi/7QEYkuHp5iA/maxresdefault.jpg" alt="Still from the South Bay real estate spec ad" loading="lazy" width="1280" height="720" />
               </div>
@@ -162,6 +166,7 @@
                 <span class="film-title">Fire VFX</span>
                 <span class="film-meta">VFX shot</span>
               </button>
+              <p class="film-note">Fire composited into both hands on a clifftop.</p>
               <div class="film-media">
                 <img src="https://i.ytimg.com/vi/ACfLZuihFbk/maxresdefault.jpg" alt="Still from the Fire VFX shot" loading="lazy" width="1280" height="720" />
               </div>
@@ -171,6 +176,7 @@
                 <span class="film-title">3D tracking</span>
                 <span class="film-meta">Camera tracking</span>
               </button>
+              <p class="film-note">Glowing 3D type tracked into a river, so it holds as the camera moves.</p>
               <div class="film-media">
                 <img src="https://i.ytimg.com/vi/tlSXv_czMxo/maxresdefault.jpg" alt="Still from the 3D tracking shot" loading="lazy" width="1280" height="720" />
               </div>
@@ -186,6 +192,7 @@
                 <span class="film-title">Director reel</span>
                 <span class="film-meta">Reel</span>
               </button>
+              <p class="film-note">A director's interview cut against finished ads, with English subtitles.</p>
               <div class="film-media">
                 <img src="https://i.ytimg.com/vi/-38tTSXcPxs/maxresdefault.jpg" alt="Still from the director reel" loading="lazy" width="1280" height="720" />
               </div>
@@ -195,6 +202,7 @@
                 <span class="film-title">Logo animation</span>
                 <span class="film-meta">Motion design</span>
               </button>
+              <p class="film-note">A house that draws itself, line by line.</p>
               <div class="film-media">
                 <img src="https://i.ytimg.com/vi/QGd1htOqKSw/maxresdefault.jpg" alt="Still from the logo animation" loading="lazy" width="1280" height="720" />
               </div>
@@ -212,7 +220,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
           </button>
         </div>
-        <p class="stage-caption"><span class="stage-title"></span> <span class="stage-meta"></span></p>
+        <p class="stage-caption"><span class="stage-title"></span> <span class="stage-note"></span></p>
       </div>
     </section>
 
@@ -227,19 +235,19 @@
         <div class="track track-a" data-parallax="0">
           <figure class="still">
             <button class="still-open" type="button" aria-label="View larger: lace veil by candlelight">
-              <img src="stills/lace-veil-candles.jpg" width="1067" height="1600" loading="lazy" alt="A woman under a black jeweled lace veil, candles burning behind her in a dark church" />
+              <img src="stills/lace-veil-candles.webp" srcset="stills/lace-veil-candles-800.webp 800w, stills/lace-veil-candles.webp 1067w" sizes="(min-width: 769px) 51vw, 55vw" width="1067" height="1600" loading="lazy" alt="A woman under a black jeweled lace veil, candles burning behind her in a dark church" />
             </button>
             <figcaption>Lace veil, candlelight</figcaption>
           </figure>
           <figure class="still">
             <button class="still-open" type="button" aria-label="View larger: the open door">
-              <img src="stills/open-door.jpg" width="1600" height="1600" loading="lazy" alt="A man in silhouette at an open door, cold light spilling across a dark kitchen floor" />
+              <img src="stills/open-door.webp" srcset="stills/open-door-800.webp 800w, stills/open-door.webp 1600w" sizes="(min-width: 769px) 51vw, 55vw" width="1600" height="1600" loading="lazy" alt="A man in silhouette at an open door, cold light spilling across a dark kitchen floor" />
             </button>
             <figcaption>The open door</figcaption>
           </figure>
           <figure class="still">
             <button class="still-open" type="button" aria-label="View larger: office fire">
-              <img src="stills/office-fire.jpg" width="1278" height="1600" loading="lazy" alt="A woman in a black hood on a phone call at an office desk, a wastebasket burning beside her" />
+              <img src="stills/office-fire.webp" srcset="stills/office-fire-800.webp 800w, stills/office-fire.webp 1278w" sizes="(min-width: 769px) 51vw, 55vw" width="1278" height="1600" loading="lazy" alt="A woman in a black hood on a phone call at an office desk, a wastebasket burning beside her" />
             </button>
             <figcaption>Burning World, office</figcaption>
           </figure>
@@ -248,25 +256,25 @@
         <div class="track track-b" data-parallax="0.06">
           <figure class="still">
             <button class="still-open" type="button" aria-label="View larger: veil in wind">
-              <img src="stills/veil-in-wind.jpg" width="1024" height="1024" loading="lazy" alt="Long black hair and sheer black fabric whipping in wind against a pale sky" />
+              <img src="stills/veil-in-wind.webp" srcset="stills/veil-in-wind-800.webp 800w, stills/veil-in-wind.webp 1024w" sizes="(min-width: 769px) 34vw, 55vw" width="1024" height="1024" loading="lazy" alt="Long black hair and sheer black fabric whipping in wind against a pale sky" />
             </button>
             <figcaption>Veil in wind</figcaption>
           </figure>
           <figure class="still">
             <button class="still-open" type="button" aria-label="View larger: nun on a sea cliff">
-              <img src="stills/nun-sea-cliff.jpg" width="1067" height="1600" loading="lazy" alt="A figure in a black habit standing on a rocky cliff in pale fog" />
+              <img src="stills/nun-sea-cliff.webp" srcset="stills/nun-sea-cliff-800.webp 800w, stills/nun-sea-cliff.webp 1067w" sizes="(min-width: 769px) 34vw, 55vw" width="1067" height="1600" loading="lazy" alt="A figure in a black habit standing on a rocky cliff in pale fog" />
             </button>
             <figcaption>Sea cliff</figcaption>
           </figure>
           <figure class="still">
             <button class="still-open" type="button" aria-label="View larger: red figure in cathedral fog">
-              <img src="stills/cathedral-fog-red.jpg" width="1278" height="1600" loading="lazy" alt="A small figure in a red hood standing in blue fog before a cathedral at night" />
+              <img src="stills/cathedral-fog-red.webp" srcset="stills/cathedral-fog-red-800.webp 800w, stills/cathedral-fog-red.webp 1278w" sizes="(min-width: 769px) 34vw, 55vw" width="1278" height="1600" loading="lazy" alt="A small figure in a red hood standing in blue fog before a cathedral at night" />
             </button>
             <figcaption>Cathedral fog</figcaption>
           </figure>
           <figure class="still">
             <button class="still-open" type="button" aria-label="View larger: lace net">
-              <img src="stills/lace-net.jpg" width="1024" height="1024" loading="lazy" alt="Close portrait through a black lace net veil, red lips, cool blue light" />
+              <img src="stills/lace-net.webp" srcset="stills/lace-net-800.webp 800w, stills/lace-net.webp 1024w" sizes="(min-width: 769px) 34vw, 55vw" width="1024" height="1024" loading="lazy" alt="Close portrait through a black lace net veil, red lips, cool blue light" />
             </button>
             <figcaption>Lace net</figcaption>
           </figure>
@@ -275,31 +283,31 @@
         <div class="track track-c" data-parallax="0.12">
           <figure class="still">
             <button class="still-open" type="button" aria-label="View larger: jeweled cross">
-              <img src="stills/jeweled-cross.jpg" width="1067" height="1600" loading="lazy" alt="Portrait with a rhinestone cross set on the forehead under a dark veil" />
+              <img src="stills/jeweled-cross.webp" srcset="stills/jeweled-cross-800.webp 800w, stills/jeweled-cross.webp 1067w" sizes="(min-width: 769px) 26vw, 55vw" width="1067" height="1600" loading="lazy" alt="Portrait with a rhinestone cross set on the forehead under a dark veil" />
             </button>
             <figcaption>Jeweled cross</figcaption>
           </figure>
           <figure class="still">
             <button class="still-open" type="button" aria-label="View larger: garage fog">
-              <img src="stills/garage-fog.jpg" width="1600" height="1600" loading="lazy" alt="A figure in a long black coat walking through a flooded, foggy parking garage toward headlights" />
+              <img src="stills/garage-fog.webp" srcset="stills/garage-fog-800.webp 800w, stills/garage-fog.webp 1600w" sizes="(min-width: 769px) 26vw, 55vw" width="1600" height="1600" loading="lazy" alt="A figure in a long black coat walking through a flooded, foggy parking garage toward headlights" />
             </button>
             <figcaption>Garage fog</figcaption>
           </figure>
           <figure class="still">
             <button class="still-open" type="button" aria-label="View larger: shoreline">
-              <img src="stills/nun-shoreline.jpg" width="1067" height="1600" loading="lazy" alt="A faceless figure in a black habit on a grassy shoreline, the sea glittering behind" />
+              <img src="stills/nun-shoreline.webp" srcset="stills/nun-shoreline-800.webp 800w, stills/nun-shoreline.webp 1067w" sizes="(min-width: 769px) 26vw, 55vw" width="1067" height="1600" loading="lazy" alt="A faceless figure in a black habit on a grassy shoreline, the sea glittering behind" />
             </button>
             <figcaption>Shoreline</figcaption>
           </figure>
           <figure class="still">
             <button class="still-open" type="button" aria-label="View larger: veil across the eyes">
-              <img src="stills/veil-across-eyes.jpg" width="1024" height="1024" loading="lazy" alt="Close portrait with a band of black organza blowing across the eyes" />
+              <img src="stills/veil-across-eyes.webp" srcset="stills/veil-across-eyes-800.webp 800w, stills/veil-across-eyes.webp 1024w" sizes="(min-width: 769px) 26vw, 55vw" width="1024" height="1024" loading="lazy" alt="Close portrait with a band of black organza blowing across the eyes" />
             </button>
             <figcaption>Across the eyes</figcaption>
           </figure>
           <figure class="still">
             <button class="still-open" type="button" aria-label="View larger: dusk veil">
-              <img src="stills/dusk-veil.jpg" width="1024" height="1024" loading="lazy" alt="A huge black veil spreading out against a deep blue dusk sky" />
+              <img src="stills/dusk-veil.webp" srcset="stills/dusk-veil-800.webp 800w, stills/dusk-veil.webp 1024w" sizes="(min-width: 769px) 26vw, 55vw" width="1024" height="1024" loading="lazy" alt="A huge black veil spreading out against a deep blue dusk sky" />
             </button>
             <figcaption>Dusk veil</figcaption>
           </figure>
@@ -322,7 +330,7 @@
     <!-- ============ ABOUT ============ -->
     <section id="about" class="about section" aria-labelledby="about-title">
       <figure class="about-portrait reveal-picture">
-        <img src="2G9A5895-2.JPEG" width="1713" height="1486" loading="lazy" alt="Braden Di Mauro, in a black shirt, standing in front of ivy" />
+        <img src="portrait.webp" srcset="portrait-1000.webp 1000w, portrait.webp 1713w" sizes="(min-width: 769px) 62vw, 142vw" width="1713" height="1486" loading="lazy" alt="Braden Di Mauro, in a black shirt, standing in front of ivy" />
       </figure>
 
       <div class="about-text">
@@ -406,6 +414,6 @@
   </footer>
 
   <script src="vendor/lenis.min.js?v=1.3.26"></script>
-  <script src="script.js?v=24"></script>
+  <script src="script.js?v=25"></script>
 </body>
 </html>

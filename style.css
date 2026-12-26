@@ -54,7 +54,8 @@ body {
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
+  /* clip, not hidden: hidden turns the body into a scroll box and the sticky film stage stops sticking */
+  overflow-x: clip;
 }
 img, video { display: block; max-width: 100%; }
 h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
@@ -119,8 +120,11 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 /* ============================================================
    BAR (navigation)
    ============================================================ */
+/* Always in reach: clear over the hero, slides away as you scroll down,
+   comes back solid the moment you scroll up. It moves with `top`, never
+   `transform`: a transform here would trap the phone menu inside the bar. */
 .bar {
-  position: absolute;
+  position: fixed;
   inset: 0 0 auto 0;
   z-index: 20;
   height: var(--bar-h);
@@ -128,7 +132,10 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   display: flex;
   align-items: center;
   justify-content: space-between;
+  transition: top 450ms var(--ease-out), background-color 300ms ease;
 }
+.bar.is-solid { background-color: var(--ground); }
+.bar.is-away { top: calc(var(--bar-h) * -1); }
 .wordmark {
   display: inline-flex;
   align-items: center;
@@ -276,6 +283,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 }
 .film-pick:hover .film-title { translate: 8px 0; }
 .film-meta { font-size: var(--step-small); white-space: nowrap; }
+.film-note { margin-top: 4px; font-size: var(--step-small); line-height: 1.45; color: var(--ink-dim); text-wrap: pretty; }
 .film-pick:hover, .film-pick:focus-visible, .film.is-current .film-pick { color: var(--ink); }
 
 .film-media {
@@ -289,12 +297,18 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .film-media img { width: 100%; height: 100%; object-fit: cover; }
 .film-media iframe, .stage-screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .film-media.is-playing img, .film-media.is-playing .play { visibility: hidden; }
+/* a vertical film opens to its own shape, as tall as the screen allows */
+.film[data-shape="tall"] .film-media.is-playing {
+  aspect-ratio: 9 / 16;
+  width: min(100%, calc((100svh - 120px) * 9 / 16));
+  margin-inline: auto;
+}
 
 /* the stage (desktop) */
 .films-stage {
   grid-column: 7 / 13;
   position: sticky;
-  top: 32px;
+  top: calc(var(--bar-h) + 4px);
 }
 .stage-screen {
   position: relative;
@@ -320,7 +334,11 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .stage-poster-next.is-in { opacity: 1; }
 .stage-screen.is-playing .stage-poster,
 .stage-screen.is-playing .play { display: none; }
-.stage-screen.is-tall-playing iframe { left: 50%; width: calc(100% * 0.3516); transform: translateX(-50%); }
+/* vertical film: the stage takes the film's shape and fills the height under the bar */
+.stage-screen.is-tall-playing {
+  aspect-ratio: 9 / 16;
+  width: min(100%, calc((100svh - var(--bar-h) - 76px) * 9 / 16));
+}
 .stage-caption {
   margin-top: 16px;
   display: flex;
@@ -329,7 +347,8 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   font-size: var(--step-small);
   color: var(--ink-dim);
 }
-.stage-title { color: var(--ink); font-size: var(--step-body); }
+.stage-title { flex: none; color: var(--ink); font-size: var(--step-body); }
+.stage-note { line-height: 1.45; text-wrap: pretty; }
 
 .play {
   position: absolute;
@@ -353,7 +372,8 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 
 /* desktop: the list is the index, the stage holds the picture */
 @media (min-width: 900px) {
-  .js .films.has-stage .film-media { display: none; }
+  .js .films.has-stage .film-media,
+  .js .films.has-stage .film-note { display: none; }
 }
 
 /* ---------- STILLS ---------- */
@@ -622,7 +642,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   .stage-poster { animation: none; }
   .stage-poster-next { translate: none; }
   .film-pick:hover .film-title { translate: none; }
-  .text-link::after, .site-nav a::after { transition-duration: 0ms; }
+  .text-link::after, .site-nav a::after, .bar { transition-duration: 0ms; }
   .still img, .about-portrait img { translate: none !important; }
 }
 

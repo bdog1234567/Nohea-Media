@@ -85,6 +85,36 @@ if (menuBtn && siteNav) {
   });
 }
 
+/* ---------- the bar: away while you scroll down, back when you scroll up ---------- */
+const bar = document.querySelector('.bar');
+if (bar) {
+  let barY = window.scrollY;
+  const setBar = () => {
+    // clamped, so the rubber-band at either end of the page doesn't count as scrolling
+    const y = Math.min(Math.max(0, window.scrollY), document.documentElement.scrollHeight - window.innerHeight);
+    const menuOpen = siteNav && siteNav.classList.contains('is-open');
+    if (y <= 8 || menuOpen) {
+      bar.classList.remove('is-away');
+      if (y <= 8) bar.classList.remove('is-solid');
+      barY = y;
+      return;
+    }
+    if (Math.abs(y - barY) < 6) return; // ignore jitter
+    const down = y > barY;
+    bar.classList.toggle('is-away', down);
+    if (!down) bar.classList.add('is-solid');
+    barY = y;
+  };
+  if (barY > 8) bar.classList.add('is-solid');
+  window.addEventListener('scroll', setBar, { passive: true });
+  // keyboard: tabbing into the bar brings it back
+  bar.addEventListener('focusin', e => {
+    if (!e.target.matches(':focus-visible')) return;
+    bar.classList.remove('is-away');
+    if (window.scrollY > 8) bar.classList.add('is-solid');
+  });
+}
+
 /* ---------- current section in the nav ---------- */
 const navLinks = [...document.querySelectorAll('.site-nav a[href^="#"]')];
 const navObserver = new IntersectionObserver(entries => {
@@ -140,7 +170,7 @@ const posterA = stage && stage.querySelector('.stage-poster');
 const posterB = stage && stage.querySelector('.stage-poster-next');
 const stagePlay = stage && stage.querySelector('.play');
 const stageTitle = stage && stage.querySelector('.stage-title');
-const stageMeta = stage && stage.querySelector('.stage-meta');
+const stageNote = stage && stage.querySelector('.stage-note');
 let current = null;
 let crossfadeTimer = 0;
 
@@ -171,7 +201,7 @@ function select(film) {
   stopStage();
   stageScreen.dataset.shape = film.dataset.shape;
   stageTitle.textContent = film.dataset.title;
-  stageMeta.textContent = film.dataset.meta;
+  stageNote.textContent = film.querySelector('.film-note').textContent;
   stagePlay.setAttribute('aria-label', `Play ${film.dataset.title}`);
 
   const src = posterFor(film);
@@ -193,12 +223,27 @@ function select(film) {
   if (posterB.complete) show(); else posterB.addEventListener('load', show, { once: true });
 }
 
+// after a film opens to its full size, bring all of it on screen
+function bringIntoView(el, topGap) {
+  const r = el.getBoundingClientRect();
+  const over = r.bottom + 12 - window.innerHeight;
+  let by = 0;
+  if (over > 0) by = Math.min(over, Math.max(0, r.top - topGap));
+  else if (r.top < topGap) by = r.top - topGap;
+  if (Math.abs(by) < 2) return;
+  const y = window.scrollY + by;
+  if (window.lenis) window.lenis.scrollTo(y, { duration: 0.8 });
+  else window.scrollTo({ top: y, behavior: reduceMotion ? 'auto' : 'smooth' });
+}
+
 function playOnStage() {
   if (!current) return;
   stopStage();
   stageScreen.appendChild(embed(current));
   stageScreen.classList.add('is-playing');
   if (current.dataset.shape === 'tall') stageScreen.classList.add('is-tall-playing');
+  window.dispatchEvent(new Event('resize')); // a tall film can lengthen the page: re-measure
+  bringIntoView(stage, parseFloat(getComputedStyle(stage).top) || 0);
 }
 
 function playInline(film) {
@@ -210,6 +255,8 @@ function playInline(film) {
   });
   media.appendChild(embed(film));
   media.classList.add('is-playing');
+  window.dispatchEvent(new Event('resize'));
+  bringIntoView(media, 12);
 }
 
 // phone play buttons on every frame
@@ -239,6 +286,7 @@ if (stage) {
   select(films[0]);
   desktop.addEventListener('change', () => { stopStage(); films.forEach(f => {
     const fr = f.querySelector('.film-media iframe'); if (fr) fr.remove();
+    f.querySelector('.film-media').classList.remove('is-playing');
   }); });
 }
 
